@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07120E">
+    <title>Belajar Penjadwalan CPU | Media Pembelajaran Sistem Operasi</title>
+    <meta name="description" content="Media pembelajaran interaktif penjadwalan CPU: materi bertahap, animasi, simulator, kuis, dan kartu istilah.">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="#beranda">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#E0B84F" stroke-width="1.6"
+                    stroke-linecap="round" aria-hidden="true">
+                    <rect x="7" y="7" width="16" height="16" rx="3" />
+                    <path d="M11 3v4M19 3v4M11 23v4M19 23v4M3 11h4M3 19h4M23 11h4M23 19h4" />
+                </svg>
+                <span>Belajar CPU</span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Menu utama">
+                <a href="#beranda" data-r="beranda">Beranda</a>
+                <a href="#belajar" data-r="belajar">Materi</a>
+                <a href="#algoritma" data-r="algoritma">Algoritma</a>
+                <a href="#simulasi" data-r="simulasi">Simulator</a>
+                <a href="#latihan" data-r="latihan">Latihan</a>
+                <a class="btn btn-gold menu-cta" href="#belajar/dasar">Mulai Belajar</a>
+            </nav>
+            <a class="btn btn-gold nav-cta" href="#belajar/dasar">Mulai Belajar</a>
+            
+            <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false"
+                aria-controls="menu">
+                <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 6h14M3 10h14M3 14h14" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="rprog" id="rprog" aria-hidden="true"><i></i></div>
+
+    <main>
+        <!-- ================= HALAMAN UTAMA ================= -->
+        <div id="pg-home" class="page">
+
+            <section class="hero" id="beranda">
+                <svg class="fl fl1" viewBox="0 0 60 60" fill="none" stroke="#E0B84F" stroke-width="1.4"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 52C12 28 28 10 54 6c0 28-16 46-42 46zM12 52L36 26" />
+                </svg>
+                <svg class="fl fl2" viewBox="0 0 60 60" fill="none" stroke="#E0B84F" stroke-width="1.4"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 52C12 28 28 10 54 6c0 28-16 46-42 46zM12 52L36 26" />
+                </svg>
+                <svg class="fl fl3" viewBox="0 0 60 60" fill="none" stroke="#E0B84F" stroke-width="1.4"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 52C12 28 28 10 54 6c0 28-16 46-42 46zM12 52L36 26" />
+                </svg>
+                <div class="wrap hero-in">
+                    <span class="eyebrow fu" style="--d:0s">Media pembelajaran interaktif · Sistem Operasi</span>
+                    <h1><span class="w" style="--i:0">Belajar</span> <span class="w" style="--i:1">Penjadwalan</span>
+                        <span class="w" style="--i:2">CPU</span>
+                    </h1>
+                    <svg class="brush hbrush" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="fu" style="--d:.7s">Pahami bagaimana sistem operasi membagi waktu CPU: dari konsep dasar,
+                        enam algoritma, sampai cara menghitung dan menggambar Gantt Chart. Belajar bertahap lewat
+                        materi, animasi, simulator, kuis, dan kartu istilah.</p>
+                    <div class="btns fu" style="--d:.9s">
+                        <a class="btn btn-gold" href="#belajar/dasar" id="heroStart">Mulai Belajar</a>
+                        <a class="btn btn-out" href="#jalur">Lihat Jalur Belajar</a>
+                    </div>
+                    <div class="resume fu" id="resume" style="--d:1s" hidden></div>
+
+                    <div class="demo fu" id="demo" style="--d:1.1s"
+                        aria-label="Demo penjadwalan CPU yang berjalan otomatis">
+                        <div class="demo-top">
+                            <span class="demo-cap">Cuplikan animasi</span><span class="pill" id="dAlgo">FCFS</span>
+                            <span class="dstate" id="dState" aria-live="off">Memulai…</span>
+                        </div>
+                        <div id="dTrackWrap"></div>
+                        <div class="dq"><span>Antrean siap</span>
+                            <div id="dQ" class="dqc"></div>
+                        </div>
+                        <p class="dmet" id="dMet"></p>
+                    </div>
+                    <a class="scrollhint" href="#tujuan" aria-label="Gulir ke bagian berikutnya"><svg width="22"
+                            height="22" viewBox="0 0 22 22" fill="none" stroke="#E0B84F" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 8l6 6 6-6" />
+                        </svg></a>
+                </div>
+            </section>
+
+            <section id="tujuan">
+                <div class="wrap">
+                    <h2 class="t rv">Apa yang akan kamu kuasai</h2>
+                    <svg class="brush rv" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub rv">Setiap modul punya tujuan yang jelas, ringkasan poin kunci, dan pertanyaan cek
+                        pemahaman, jadi kamu tahu apa yang dipelajari dan sudah paham atau belum.</p>
+                    <div class="goals">
+                        <article class="goal rv" style="--d:0s"><b>1</b>
+                            <h3>Menjelaskan konsep</h3>
+                            <p>Mengapa CPU perlu dijadwalkan, apa beda scheduler dan dispatcher, serta preemptive dan
+                                non-preemptive.</p>
+                        </article>
+                        <article class="goal rv" style="--d:.08s"><b>2</b>
+                            <h3>Menghitung metrik</h3>
+                            <p>Menghitung CT, TAT, WT, RT, utilisasi CPU, dan throughput dari data proses.</p>
+                        </article>
+                        <article class="goal rv" style="--d:.16s"><b>3</b>
+                            <h3>Menyusun Gantt Chart</h3>
+                            <p>Menjalankan FCFS, SJF, SRTF, Priority, dan Round Robin sampai Gantt Chart-nya benar.</p>
+                        </article>
+                        <article class="goal rv" style="--d:.24s"><b>4</b>
+                            <h3>Memilih algoritma</h3>
+                            <p>Menimbang kelebihan dan kekurangan tiap algoritma sesuai kebutuhan sistem.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="jalur" class="sec-alt">
+                <div class="wrap">
+                    <h2 class="t rv">Jalur Belajar</h2>
+                    <svg class="brush rv" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub rv">Ikuti empat tahap berurutan. Progresmu tersimpan di peramban ini.</p>
+                    <div class="path" id="path"></div>
+                </div>
+            </section>
+
+            <section id="fitur">
+                <div class="wrap">
+                    <h2 class="t rv">Alat Bantu Belajar</h2>
+                    <svg class="brush rv" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub rv">Materi adalah inti situs ini. Fitur lain membantumu melihat, mencoba, dan menguji
+                        apa yang sudah dibaca.</p>
+                    <div class="feats" id="feats"></div>
+                </div>
+            </section>
+
+            <section id="algoritma">
+                <div class="wrap">
+                    <h2 class="t rv">Kenali Enam Algoritma</h2>
+                    <svg class="brush rv" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub rv">Ringkasan tiap algoritma. Belum yakin mana yang cocok? Jawab satu atau dua
+                        pertanyaan singkat, lalu buka modul lengkapnya atau coba di simulator.</p>
+
+                    <div class="wizard rv" id="wizard">
+                        <span class="pill">Bantu saya memilih</span>
+                        <div class="wz-q">
+                            <p class="wz-label">1. Apa yang paling kamu utamakan?</p>
+                            <div class="chips">
+                                <button type="button" class="chip" data-g="goal" data-v="order"
+                                    aria-pressed="false">Urutan kedatangan</button>
+                                <button type="button" class="chip" data-g="goal" data-v="short"
+                                    aria-pressed="false">Waktu tunggu rata-rata sekecil mungkin</button>
+                                <button type="button" class="chip" data-g="goal" data-v="priority"
+                                    aria-pressed="false">Proses penting didahulukan</button>
+                                <button type="button" class="chip" data-g="goal" data-v="fair"
+                                    aria-pressed="false">Giliran merata untuk semua proses</button>
+                            </div>
+                        </div>
+                        <div class="wz-q" id="q2wrap" hidden>
+                            <p class="wz-label">2. Bolehkah CPU menyela proses yang sedang berjalan?</p>
+                            <div class="chips">
+                                <button type="button" class="chip" data-g="cut" data-v="no" aria-pressed="false">Tidak,
+                                    selesaikan dulu</button>
+                                <button type="button" class="chip" data-g="cut" data-v="yes" aria-pressed="false">Ya,
+                                    boleh disela</button>
+                            </div>
+                        </div>
+                        <div class="wz-result" id="wzResult" hidden aria-live="polite"></div>
+                    </div>
+
+                    <div class="filters rv" role="group" aria-label="Saring algoritma">
+                        <button type="button" class="chip" data-f="all" aria-pressed="true">Semua</button>
+                        <button type="button" class="chip" data-f="np" aria-pressed="false">Non-preemptive</button>
+                        <button type="button" class="chip" data-f="pre" aria-pressed="false">Preemptive</button>
+                    </div>
+                    <div class="grid" id="algoGrid"></div>
+                </div>
+            </section>
+
+
+            <div class="wrap">
+                <div class="cta-band rv">
+                    <div>
+                        <h3>Sudah membaca? Uji pemahamanmu.</h3>
+                        <p>Kuis tiga tipe soal, tantangan menyusun Gantt Chart sendiri, dan kartu istilah.</p>
+                    </div>
+                    <a class="btn btn-gold" href="#latihan">Buka Latihan</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN SIMULATOR ================= -->
+        <div id="pg-sim" class="page" hidden>
+            <section id="simulasi" class="sec-input">
+                <div class="wrap">
+                    <h2 class="t rv">Simulator Penjadwalan</h2>
+                    <svg class="brush rv" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub rv">Salah satu alat bantu belajar: masukkan datamu sendiri (maksimal 6 proses), pilih
+                        algoritma, lalu lihat Gantt Chart, rumus, dan alasan tiap keputusan CPU.</p>
+                    <div class="learnbar rv">
+                        <span>Perlu dasar dulu?</span>
+                        <a class="chip" href="#belajar/metrik">Metrik dan Rumus</a>
+                        <a class="chip" href="#belajar/gantt">Gantt Chart</a>
+                        <a class="chip" href="#algoritma">Ringkasan algoritma</a>
+                    </div>
+
+                    <div class="panel rv">
+                        <div class="toolbar">
+                            <span class="pill" id="cnt">3 dari 6 proses</span>
+                            <div class="field">
+                                <label for="algoSelect">Algoritma</label>
+                                <select id="algoSelect"></select>
+                            </div>
+                            <div class="field field-q" id="qrow" hidden>
+                                <label for="quantum">Quantum</label>
+                                <input id="quantum" type="text" inputmode="numeric" value="2" autocomplete="off">
+                                <small class="err" id="qerr"></small>
+                            </div>
+                        </div>
+                        <p class="algo-info" id="algoInfo"></p>
+
+                        <div class="presets">
+                            <span>Contoh:</span>
+                            <button type="button" class="chip" data-preset="idle">Idle · 4 proses</button>
+                            <button type="button" class="chip" data-preset="six">Idle · 6 proses</button>
+                            <button type="button" class="chip" data-preset="plain">Tanpa idle</button>
+                        </div>
+                        <p class="hint" id="presetNote"></p>
+
+                        <table class="inp">
+                            <thead>
+                                <tr>
+                                    <th class="c-pid">Proses</th>
+                                    <th><abbr title="Arrival Time">AT</abbr><small>waktu tiba</small></th>
+                                    <th><abbr title="Burst Time">BT</abbr><small>lama eksekusi</small></th>
+                                    <th class="pr-col">Priority<small>kecil = penting</small></th>
+                                    <th><span class="sr">Hapus</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+
+                        <div class="actions">
+                            <button class="btn btn-gold btn-run" id="run" type="button">Proses</button>
+                            <button class="btn btn-out" id="add" type="button">Tambah Proses</button>
+                            <button class="btn btn-out" id="reset" type="button">Reset</button>
+                        </div>
+                        <p class="hint" id="prHint" hidden>Priority: angka lebih kecil berarti lebih penting. Semua
+                            nilai bilangan bulat (AT 0–99, BT dan Priority 1–99).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hasil" hidden>
+                <div class="wrap">
+                    <h2 class="t">Hasil Perhitungan</h2>
+                    <svg class="brush" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <div class="meta" id="meta"></div>
+
+                    <div class="box" id="ganttBox">
+                        <div class="gtools">
+                            <h3>Gantt Chart</h3>
+                            <div class="seg-toggle" role="group" aria-label="Tampilan Gantt Chart">
+                                <button type="button" data-view="row" aria-pressed="true">Satu baris</button>
+                                <button type="button" data-view="lane" aria-pressed="false">Per proses</button>
+                            </div>
+                        </div>
+                        <div class="gscroll" id="gscroll">
+                            <div id="gantt"></div>
+                        </div>
+                        <p class="note" id="gHint" hidden>Geser ke samping untuk melihat seluruh Gantt Chart.</p>
+                        <div class="legend" id="legend"></div>
+                    </div>
+
+                    <div class="box" id="anim">
+                        <h3>Animasi Langkah demi Langkah</h3>
+                        <p class="note">Ikuti keputusan CPU satu satuan waktu demi satu satuan waktu pada data milikmu
+                            sendiri.</p>
+                        <div class="stp-ctl">
+                            <button type="button" class="chip" data-a="prev">‹ Mundur</button>
+                            <button type="button" class="chip" data-a="play" id="anPlay">Putar</button>
+                            <button type="button" class="chip" data-a="next">Maju ›</button>
+                            <button type="button" class="chip" data-a="reset">Ulang</button>
+                            <label class="an-speed">Kecepatan
+                                <select id="anSpeed" aria-label="Kecepatan animasi">
+                                    <option value="1400">Lambat</option>
+                                    <option value="850" selected>Normal</option>
+                                    <option value="400">Cepat</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="stp-info" id="anInfo"></div>
+                        <div id="anGantt"></div>
+                        <div class="scroll">
+                            <table class="inf" id="anTable"></table>
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <h3>Tabel Hasil</h3>
+                        <div class="scroll">
+                            <table class="res" id="resTable"></table>
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <details open>
+                            <summary>Langkah Perhitungan</summary>
+                            <div class="tabs" role="group" aria-label="Jenis langkah perhitungan">
+                                <button type="button" class="chip" data-tab="p1" aria-pressed="true">Rumus per
+                                    proses</button>
+                                <button type="button" class="chip" data-tab="p2" aria-pressed="false">Keputusan
+                                    CPU</button>
+                                <button type="button" class="chip" data-tab="p3" aria-pressed="false">Rata-rata dan
+                                    CPU</button>
+                            </div>
+                            <div id="p1"></div>
+                            <div id="p2" hidden></div>
+                            <div id="p3" hidden></div>
+                        </details>
+                    </div>
+
+                    <div class="stats">
+                        <h2>Ringkasan Hasil Simulasi</h2>
+                        <div class="st"><b id="sTat">0</b><span>Rata-rata TAT</span><em id="cTat"></em></div>
+                        <div class="st"><b id="sWt">0</b><span>Rata-rata WT</span><em id="cWt"></em></div>
+                        <div class="st"><b id="sRt">0</b><span>Rata-rata RT</span><em id="cRt"></em></div>
+                        <div class="st"><b id="sCpu">0%</b><span>CPU Utilization</span><em id="cCpu"></em></div>
+                        <div class="st"><b id="sTp">0</b><span>Throughput</span><em id="cTp"></em></div>
+                    </div>
+
+                    <div class="box">
+                        <h3>Bandingkan Semua Algoritma</h3>
+                        <p class="note">Memakai data proses dan quantum yang sama. Nilai terbaik tiap kolom berwarna
+                            emas.</p>
+                        <div class="scroll">
+                            <table class="res" id="cmpTable"></table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ================= HALAMAN MEDIA BELAJAR ================= -->
+        <div id="pg-belajar" class="page" hidden>
+            <section class="pg-sec">
+                <div class="wrap">
+                    <h2 class="t">Materi Pembelajaran</h2>
+                    <svg class="brush" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub">Sebelas modul berurutan dari dasar sampai topik lanjutan. Tiap modul punya tujuan,
+                        diagram, contoh yang dihitung langsung, poin kunci, dan cek pemahaman.</p>
+                    <div class="lp" id="learnTop">
+                        <nav class="lnav" id="lnav" aria-label="Daftar modul"></nav>
+                        <article class="read" id="mod"></article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= HALAMAN LATIHAN ================= -->
+        <div id="pg-latihan" class="page" hidden>
+            <section class="pg-sec">
+                <div class="wrap">
+                    <h2 class="t">Latihan</h2>
+                    <svg class="brush" viewBox="0 0 240 14" aria-hidden="true">
+                        <path d="M4 9C40 3 80 12 120 7S200 4 236 8" stroke="#E0B84F" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <p class="sub">Uji pemahamanmu dengan kuis tiga tipe soal, susun sendiri Gantt Chart-nya, atau
+                        hafalkan istilah lewat kartu.</p>
+                    <div class="seg-toggle" id="latTabs" role="group" aria-label="Pilih latihan">
+                        <button type="button" data-lt="kuis" aria-pressed="true">Kuis Soal</button>
+                        <button type="button" data-lt="gantt" aria-pressed="false">Tantangan Susun Gantt</button>
+                        <button type="button" data-lt="kartu" aria-pressed="false">Kartu Istilah</button>
+                    </div>
+                    <div class="box" id="lat-kuis">
+                        <div id="qz"></div>
+                    </div>
+                    <div class="box" id="lat-gantt" hidden>
+                        <h3>Tantangan: Susun Gantt Chart</h3>
+                        <div id="tg"></div>
+                    </div>
+                    <div class="box" id="lat-kartu" hidden>
+                        <div id="fc"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="ribbon" aria-label="Rumus utama">
+        <div class="mq">
+            <div class="mqg"><span>TAT = CT − AT</span><i>•</i><span>WT = TAT − BT</span><i>•</i><span>RT = start −
+                    AT</span><i>•</i><span>Util = sibuk ÷ total</span><i>•</i><span>TAT = CT − AT</span><i>•</i><span>WT
+                    = TAT − BT</span><i>•</i><span>RT = start − AT</span><i>•</i><span>Util = sibuk ÷
+                    total</span><i>•</i></div>
+            <div class="mqg" aria-hidden="true"><span>TAT = CT − AT</span><i>•</i><span>WT = TAT −
+                    BT</span><i>•</i><span>RT = start − AT</span><i>•</i><span>Util = sibuk ÷
+                    total</span><i>•</i><span>TAT = CT − AT</span><i>•</i><span>WT = TAT − BT</span><i>•</i><span>RT =
+                    start − AT</span><i>•</i><span>Util = sibuk ÷ total</span><i>•</i></div>
+        </div>
+    </div>
+    <footer>
+        <div class="wrap">Media pembelajaran penjadwalan CPU: FCFS, SJF, SRTF, Priority, dan Round Robin, dengan
+            materi, simulator, kuis, dan kartu istilah.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
